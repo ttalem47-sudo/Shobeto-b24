@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+:root{--blue:#19A7F0;--line:#C7D6EA}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#fab{position:absolute;left:6px;bottom:0;width:84px;height:105px;pointer-events:none}
+.sb{display:block;width:100%;height:100%;overflow:visible}
+.sb *{transform-box:fill-box}
+.sb .hd,.sb .bd{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.sb .bs{fill:rgba(4,45,96,.08);stroke:none}
+.sb .vs{fill:#0B1B33}
+.sb .bib{fill:var(--blue);opacity:.9;stroke:none}
+.sb .ar{fill:var(--blue);stroke:none}
+.sb .cap{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;opacity:.85}
+.sb .ear{fill:#fff;stroke:var(--line);stroke-width:1.5}.sb .ea2{fill:var(--blue);stroke:none}
+.sb .dot{fill:#0B1B33;opacity:.5;stroke:none}.sb .sh{fill:rgba(0,0,0,.3);stroke:none;transform-origin:center;animation:shf 2.8s ease-in-out infinite}.sb .gl{fill:var(--blue);stroke:none;opacity:.5;transform-origin:center;animation:glp 1.4s ease-in-out infinite}
+.sb .ex{display:none}
+.sb[data-e=neutral] .ex-neutral,.sb[data-e=happy] .ex-happy,.sb[data-e=laugh] .ex-laugh,.sb[data-e=shock] .ex-shock,.sb[data-e=sleepy] .ex-sleepy,.sb[data-e=love] .ex-love,.sb[data-e=wink] .ex-wink,.sb[data-e=sad] .ex-sad{display:block}
+.talk .sb .ex{display:none!important}.talk .sb .ex-talk{display:block!important}
+.sb .eye,.sb .fl,.sb .mouth{fill:var(--blue);stroke:none}
+.sb .ln{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.sb .hl{fill:#fff;stroke:none}
+.sb .eye{transform-origin:center;animation:blink 4.2s infinite}
+.sb .tm{transform-origin:center;animation:mouth .2s ease-in-out infinite alternate}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes mouth{from{transform:scaleY(.45)}to{transform:scaleY(1.5)}}
+.sb .fi{transform:translate(calc(var(--lx,0)*4px),calc(var(--ly,0)*3px));transition:transform .15s}
+.sb-head{transform:translate(calc(var(--lx,0)*1.6px),calc(var(--ly,0)*1px)) rotate(var(--hr,0deg));transform-origin:50% 100%;transition:transform .25s}
+.sleep{--hr:8deg}
+.sb .zz{display:none}.sleep .sb .zz{display:block}
+.sb .z{font-size:13px;font-weight:700;fill:var(--blue);stroke:none;opacity:0;animation:zz 2.4s ease-in-out infinite}
+.sb .z2{animation-delay:.6s}.sb .z3{animation-delay:1.2s}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.sb-w{transform-origin:50% 100%;animation:flt 2.8s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(-9px) rotate(-1.2deg)}50%{transform:translateY(-16px) rotate(1.2deg)}}
+@keyframes shf{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.55}}
+@keyframes glp{50%{opacity:.7;transform:scaleX(1.25)}}
+.sb.ho .sb-w{animation:hbob 3s ease-in-out infinite}@keyframes hbob{50%{transform:translateY(-3px)}}
+.arm.l{transform-box:view-box;transform-origin:31px 90px;animation:asl 3.4s ease-in-out infinite}
+.arm.r{transform-box:view-box;transform-origin:89px 90px;animation:asr 3.4s ease-in-out infinite}
+@keyframes asl{50%{transform:rotate(11deg)}}@keyframes asr{50%{transform:rotate(-11deg)}}
+.walk .sb-w{animation:fly .7s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(-10px) rotate(calc(var(--dir,1)*7deg))}50%{transform:translateY(-17px) rotate(calc(var(--dir,1)*9deg))}}
+.walk .gl{animation:glp .35s ease-in-out infinite;opacity:.65}
+.walk .arm.l{animation:fl .26s ease-in-out infinite}.walk .arm.r{animation:fr .26s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-6deg)}}@keyframes fr{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(6deg)}}
+.wave .arm.r{animation:wv .5s ease-in-out 4}
+@keyframes wv{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-168deg)}}
+.hop .sb-w{animation:hop .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes hop{0%,100%{transform:translateY(-9px)}40%{transform:translateY(-34px) scaleY(1.05)}72%{transform:translateY(-12px) scaleY(.96)}}
+.hop .sh{animation:shh .7s}@keyframes shh{40%{transform:scale(.55);opacity:.3}}
+.drag .sb-w{animation:none;transform:translateY(-18px) rotate(-4deg)}.drag .sh{animation:none;transform:scale(.6);opacity:.4}
+.drag .arm.l{animation:none;transform:rotate(150deg)}.drag .arm.r{animation:none;transform:rotate(-150deg)}
+.dance .sb-w{animation:dance .55s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-9deg) translateY(-10px)}50%{transform:rotate(9deg) translateY(-24px)}}
+.dance .arm.l{animation:cl .55s ease-in-out infinite}.dance .arm.r{animation:cr .55s ease-in-out infinite}
+@keyframes cl{0%,100%{transform:rotate(125deg)}50%{transform:rotate(170deg)}}@keyframes cr{0%,100%{transform:rotate(-170deg)}50%{transform:rotate(-125deg)}}
+.sleep .sb-w{animation:flz 5.5s ease-in-out infinite}@keyframes flz{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-8px)}}.sleep .gl{opacity:.15;animation:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sbglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div id="fab"></div>
+<script>
+function sbSvg(head){
+  var f='<g class="fi" filter="url(#sbglow)">'+
+  '<g class="ex ex-neutral"><ellipse class="eye" cx="47" cy="38" rx="5.6" ry="7.2"/><ellipse class="eye" cx="73" cy="38" rx="5.6" ry="7.2"/><circle class="hl" cx="48.8" cy="35" r="1.7"/><circle class="hl" cx="74.8" cy="35" r="1.7"/><ellipse class="mouth" cx="60" cy="52" rx="3.6" ry=".9"/></g>'+
+  '<g class="ex ex-happy"><path class="ln" d="M40.5 41q6.5-10 13 0M66.5 41q6.5-10 13 0"/><path class="ln" d="M55 49q5 4.5 10 0"/></g>'+
+  '<g class="ex ex-laugh"><path class="ln" d="M40.5 37q6.5-10 13 0M66.5 37q6.5-10 13 0"/><path class="fl" d="M47 45h26q-1 13-13 13t-13-13Z"/></g>'+
+  '<g class="ex ex-shock"><path class="ln" d="M41 31l11 6.5-11 6.5M79 31l-11 6.5 11 6.5"/><ellipse class="fl" cx="60" cy="52" rx="3.4" ry="5"/></g>'+
+  '<g class="ex ex-sleepy"><path class="ln" d="M41 41h12M67 41h12"/><path class="ln" d="M55 51h10"/></g>'+
+  '<g class="ex ex-love"><path class="fl" d="M47 47c-10-6-11-13-5.5-14.5 2.6-.7 4.4.8 5.5 2.6 1.1-1.8 2.9-3.3 5.5-2.6C57.5 34 57 41 47 47Z"/><path class="fl" d="M73 47c-10-6-11-13-5.5-14.5 2.6-.7 4.4.8 5.5 2.6 1.1-1.8 2.9-3.3 5.5-2.6C83.5 34 83 41 73 47Z"/></g>'+
+  '<g class="ex ex-wink"><ellipse class="eye" cx="47" cy="38" rx="5.6" ry="7.2"/><circle class="hl" cx="48.8" cy="35" r="1.7"/><path class="ln" d="M66.5 40q6.5-9 13 0"/><path class="ln" d="M55 50q5 4.5 10 0"/></g>'+
+  '<g class="ex ex-sad"><ellipse class="eye" cx="47" cy="40" rx="5.2" ry="6.4"/><ellipse class="eye" cx="73" cy="40" rx="5.2" ry="6.4"/><circle class="hl" cx="48.6" cy="37.6" r="1.5"/><circle class="hl" cx="74.6" cy="37.6" r="1.5"/><path class="ln" d="M40 32l12-3M80 32l-12-3"/><path class="ln" d="M55 54q5-4 10 0"/></g>'+
+  '<g class="ex ex-talk"><path class="ln" d="M40.5 40q6.5-9 13 0M66.5 40q6.5-9 13 0"/><ellipse class="mouth tm" cx="60" cy="51" rx="4.4" ry="3"/></g></g>';
+  var zz='<g class="zz"><text class="z z1" x="96" y="24">z</text><text class="z z2" x="102" y="16">z</text><text class="z z3" x="108" y="8">z</text></g>';
+  return '<svg class="sb'+(head?' ho':'')+'" viewBox="'+(head?'14 0 92 76':'0 0 120 150')+'" data-e="neutral">'+(head?'':'<ellipse class="sh" cx="60" cy="147" rx="26" ry="3.6"/>')+
+  '<g class="sb-w">'+(head?'':'<ellipse class="gl" cx="60" cy="141" rx="21" ry="4.5"/><g class="arm l"><path class="ar" d="M31 90C14 86 6 103 11 118c4 9 15 6 21-6Z"/></g><g class="arm r"><path class="ar" d="M89 90c17-4 25 13 20 28-4 9-15 6-21-6Z"/></g>'+
+  '<path class="bd" d="M60 62C86 62 97 88 97 112c0 20-16 30-37 30S23 132 23 112c0-24 11-50 37-50Z"/><path class="bs" d="M86 80c8 10 11 22 11 32 0 14-8 23-22 27 8-8 11-30 11-59Z"/><path class="bib" d="M43 68q17 16 34 0q-3 24-17 28q-14-4-17-28Z"/><circle class="dot" cx="60" cy="116" r="1.8"/>')+
+  '<g class="sb-head"><circle class="ear" cx="21" cy="40" r="6.5"/><circle class="ear" cx="99" cy="40" r="6.5"/><circle class="ea2" cx="21" cy="40" r="3"/><circle class="ea2" cx="99" cy="40" r="3"/><rect class="hd" x="22" y="6" width="76" height="62" rx="28"/><path class="cap" d="M38 12Q60 4 82 12"/><rect class="vs" x="29" y="15" width="62" height="44" rx="21"/>'+f+zz+'</g></g></svg>'}
+var fab=document.getElementById('fab');fab.innerHTML=sbSvg(false);
+var svg=fab.firstChild,mt=0;
+function setMood(e,ms){svg.setAttribute('data-e',e);clearTimeout(mt);if(ms)mt=setTimeout(function(){svg.setAttribute('data-e','neutral')},ms)}
+function cls(c,ms){fab.classList.remove(c);void fab.offsetWidth;fab.classList.add(c);setTimeout(function(){fab.classList.remove(c)},ms)}
+function setDrag(on){fab.classList.toggle('drag',!!on);if(on)setMood('shock',0);else setMood('happy',1200)}
+function alertNote(){setMood('shock',700);setTimeout(function(){setMood('happy',5000)},700);cls('wave',2100);setTimeout(function(){cls('hop',700)},2200)}
+function greet(){setMood('happy',1800);cls('wave',2100)}
+function sleepy(on){fab.classList.toggle('sleep',!!on);setMood(on?'sleepy':'neutral',0)}
+</script></body></html>
