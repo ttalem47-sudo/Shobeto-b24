@@ -1,0 +1,8 @@
+{
+  "appId": "com.b24.shobito",
+  "appName": "Shobito",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
